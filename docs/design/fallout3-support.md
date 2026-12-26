@@ -20,9 +20,10 @@ differ on how sure something is, the spec note holds (#41, #42, 2026-12-22).
 - `GameKind::FalloutNV` — base master `FalloutNV.esm`, user/load-order dir `FalloutNV`,
   program names `FalloutNV.exe` / `FalloutNVLauncher.exe`.
 - `GameKind::Fallout3` — base master `Fallout3.esm`, user/load-order dir `Fallout3`
-  `[hypothesis]` (the write guard rests on this name;
+  (`My Games\Fallout3` `[observed]` from the game's own Steam install script, the
+  `%LOCALAPPDATA%` half still `[hypothesis]`; the write guard rests on this name;
   [layer0-install.md](../spec-notes/layer0-install.md) "Fallout 3"),
-  program names `Fallout3.exe` / `FalloutLauncher.exe`.
+  program names `Fallout3.exe` / `Fallout3Launcher.exe`.
 
 **TTW preservation invariant `[design]`:** TTW places `FalloutNV.esm` at load-order index
 `0` and loads `Fallout3.esm` as an additional master after it. Every runtime rule switch
@@ -40,17 +41,18 @@ the **base master at load-order index `0`** is `Fallout3.esm`. As a result:
 - `fnv-install`: detects `GameKind::Fallout3` across Steam, GOG/Epic/MO2/custom installs,
   defines `FO3_OFFICIAL_PLUGINS` (`Fallout3.esm` + `Anchorage.esm`, `ThePitt.esm`,
   `BrokenSteel.esm`, `PointLookout.esm`, `Zeta.esm`), and resolves per-game user/load-order
-  directories (`original_user_dir_for`, `original_load_order_dir_for`). The Steam app
-  ids, the add-on order and the user folder's name are `[hypothesis]`; the required
-  files are `[observed: Fallout 3 GOTY Fallout_default.ini, as the contributor states;
-  edition and date not recorded]`
-  ([layer0-install.md](../spec-notes/layer0-install.md) "Fallout 3").
+  directories (`original_user_dir_for`, `original_load_order_dir_for`). The required files,
+  the GOTY Steam app id and folder, the add-on order (`Data\DLCList.txt`) and
+  `My Games\Fallout3` are `[observed: Fallout 3 GOTY, Steam, 2026-12-26]`; the base
+  edition's app id and folder, GOG's folder and `%LOCALAPPDATA%\Fallout3` are still
+  `[hypothesis]`
+  ([layer0-install.md](../spec-notes/layer0-install.md) "Fallout 3: the install looked at").
 - `fnv-vfs`: handles Fallout 3 BSA archive discovery/ordering (`FO3_DEFAULT_ARCHIVE_LIST`,
   the same INI's `SArchiveList`).
 - `nvf-assets`: selects `FO3_DEFAULT_PLUGINS` and `FO3_DEFAULT_ARCHIVE_LIST` when the active
   load order starts with `Fallout3.esm`.
 - `nvf-launcher`: `launch::find_game` / `in_game_folder` prevents launching `Fallout3.exe`
-  or `FalloutLauncher.exe` (case-insensitively on Windows) from inside the game directory;
+  or `Fallout3Launcher.exe` (case-insensitively on Windows) from inside the game directory;
   `IniForm::read_for` applies Fallout 3 `sCharGenQuest` / `sIntroMovie` defaults when unset
   (the same INI's values); UI labels reflect the detected game.
 
@@ -174,7 +176,7 @@ recorded]`: [scripts.md](../spec-notes/scripts.md) "Fallout 3 (native)".
 | `.fos` layout for Fallout 3 | `[hypothesis]` | Synthetic fixtures only; no shipped Fallout 3 save observed (save-files.md §9). |
 | Default interface colour | `[design]` | Reuses the existing Green preset. |
 | System colour 5 | `[design]` | Follows the HUD colour in native Fallout 3; the original's is not observed. |
-| User folder name `Fallout3` | `[hypothesis]` | The write guard rests on it (layer0-install.md "Fallout 3"). |
+| User folder name `Fallout3` | `[observed]` / `[hypothesis]` | The write guard rests on it. `My Games\Fallout3` is named by the game's own Steam install script; the `%LOCALAPPDATA%` half is still unobserved (layer0-install.md "Fallout 3: the install looked at"). |
 | `TriggerHitShader` & `FadeSFX` | `[design]` | Durations/clamps and SFX-only entity filter use F3Forever's existing radial-blur and audio-fade pipelines. |
 | MP3 duration parsing | `[design]` | Header/frame-scan parser avoids adding external decoder dependencies. |
 | `bevy_pbr` `prepass_view_key` | `[design]` | Mirrors `render/mesh.rs`'s `INVERT_CULLING` propagation in the depth prepass to keep `DepthPrepass` enabled on `ReflectionCamera`. |

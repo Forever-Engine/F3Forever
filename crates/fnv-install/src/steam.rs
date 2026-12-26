@@ -20,9 +20,12 @@ use std::path::Path;
 /// Fallout: New Vegas's Steam app id [observed].
 pub const APP_ID: u32 = 22380;
 
-/// Fallout 3's Steam app ids: base edition (`22300`) and GOTY (`22370`) [hypothesis: as
-/// the contributor states, no manifest or store page named. Confirmed by: the name of the
-/// `appmanifest_<id>.acf` beside an install of each edition; layer0-install.md "Fallout 3"].
+/// Fallout 3's Steam app ids: base edition (`22300`) and GOTY (`22370`). The GOTY id is
+/// [observed: Fallout 3 GOTY, 2026-12-26, `appmanifest_22370.acf` beside
+/// `common\Fallout 3 goty`, with `"appid" "22370"` and `"name" "Fallout 3 - Game of the Year
+/// Edition"`]. The base id is [observed: the same install's shipped `installscript.vdf`, whose
+/// .NET step's `HasRunKey` names `Software\Valve\Steam\Apps\22300`; hypothesis: that this id
+/// is the base edition's, no such install looked at]. layer0-install.md "Fallout 3".
 pub const FO3_APP_IDS: [u32; 2] = [22300, 22370];
 
 /// The language in the Steam manifest of the install at `game_root` (the folder holding

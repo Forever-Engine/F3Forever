@@ -21,6 +21,12 @@ hand, from the code comments and commits alone. So:
 - Nothing here has been checked against the running original, and there are no
   parity-lab goldens for Fallout 3.
 
+Installs have been in reach since **2026-12-24**, and the rows below say which facts they
+have settled: a GOG 1.7.0.3 copy for §2's record Editor IDs, and a Steam Game of the Year
+copy for the install layout (#48, 2026-12-26;
+[layer0-install.md](layer0-install.md) "Fallout 3: the install looked at"). They settle what
+the shipped files say, and nothing about a running game.
+
 ## 1. Where each fact is written
 
 | Fact | Tag | Note |
@@ -34,7 +40,8 @@ hand, from the code comments and commits alone. So:
 | The 4-byte `ARMO.DNAM`; record sizes the fixtures assume | observed as the contributor states; hypothesis | [esm.md](esm.md) "Fallout 3 (native)" |
 | `bhkConvexListShape`, 33 bytes after its sub-shapes | documented (nif.xml); observed as the contributor states | [collision.md](collision.md) §7 |
 | The `.fos` layout: form version 15, 72 actor values, 217 entries, the header word | hypothesis; no shipped Fallout 3 save observed | [save-files.md](save-files.md) §9 |
-| Steam app ids, required files, archive list, add-on order, the user folder's name, INI defaults | hypothesis, but the files and INI values observed as the contributor states | [layer0-install.md](layer0-install.md) "Fallout 3 (native: install detection)" |
+| Steam app id and folder, required files, archive list, add-on order, `My Games\Fallout3`, INI defaults | observed (#48, 2026-12-26) | [layer0-install.md](layer0-install.md) "Fallout 3: the install looked at" |
+| The base edition's app id and folder, GOG's folder, `%LOCALAPPDATA%\Fallout3`, that the game loads the add-ons in `DLCList.txt`'s order | hypothesis (#48: that install settles the rest) | [layer0-install.md](layer0-install.md) "Fallout 3 (native: install detection)" |
 | Start quest, cell and marker; default world and cell | observed (EDIDs in Fallout3.esm, 2026-12-24); observed as the contributor states (INI FormID); hypothesis (the rest) | §2 below |
 | Companion wheel and Nerve off; main-story and questline lists | design; hypothesis; observed as the contributor states | §3 below |
 | `*.postapocalypse.nif` and `_lod_pa.nif` distant models | observed as the contributor states | §4 below |
@@ -176,6 +183,13 @@ With a Fallout 3 GOTY install (read-only), in this order of value:
    Settled 2026-12-24 via `fnvtool esm decode` on standalone `Fallout3.esm` (Fallout 3
    GOTY, GOG 1.7.0.3): `CG00`, `CG01`, `Vault101d`, `CG00PlayerStartMarker` (§2).
 3. One save made by the original, for [save-files.md](save-files.md) §9.
-4. The folders the game makes under `Documents\My Games` and `%LOCALAPPDATA%` (the write
-   guard), and its `DLCList.txt` if it has one.
+4. ~~The folders the game makes under `Documents\My Games` and `%LOCALAPPDATA%` (the write
+   guard), and its `DLCList.txt` if it has one.~~ **Mostly done 2026-12-26 (#48)**, on a
+   Fallout 3 GOTY Steam install: `Data\DLCList.txt` exists and holds the five add-ons in the
+   order the code assumed, and the game's own `installscript.vdf` names
+   `%USER_MYDOCS%\My Games\Fallout3` — the folder the write guard rests on
+   ([layer0-install.md](layer0-install.md) "Fallout 3: the install looked at").
+   **Still open:** `%LOCALAPPDATA%\Fallout3`, which that installer does not name and which
+   a Proton prefix cannot disprove. Starting the original once and listing Local AppData
+   would settle it, and would show the order the game's own `plugins.txt` gives the add-ons.
 5. Archive listings (`fnvtool bsa list`) for the files of §4 to §6, with the date.

@@ -92,10 +92,10 @@ pub const DEFAULT_PLUGINS: [&str; 10] = [
 ];
 
 /// `SArchiveList` of Fallout 3 GOTY's shipped `Fallout_default.ini` [observed: Fallout 3
-/// GOTY Fallout_default.ini, as the contributor states; edition and date not recorded].
+/// GOTY, Steam, 2026-12-26, that file's `[Archive] SArchiveList`: these six, in this order].
 /// Note: Fallout 3 has no `Fallout - Textures2.bsa` or `Update.bsa`, and uses
 /// `Fallout - Voices.bsa` + `Fallout - MenuVoices.bsa` instead of `Fallout - Voices1.bsa`
-/// [hypothesis: what a Fallout 3 `Data` folder lacks, no listing recorded;
+/// [observed: the same install's `Data` listing, 27 entries;
 /// docs/spec-notes/layer0-install.md "Fallout 3"].
 pub const FO3_DEFAULT_ARCHIVE_LIST: [&str; 6] = [
     "Fallout - Textures.bsa",
@@ -106,8 +106,9 @@ pub const FO3_DEFAULT_ARCHIVE_LIST: [&str; 6] = [
     "Fallout - Misc.bsa",
 ];
 
-/// Fallout 3 base game and GOTY DLC masters in canonical `DLCList.txt` load order
-/// [hypothesis: `fnv_install::FO3_ADDON_MASTERS`].
+/// Fallout 3's base master, then the GOTY add-ons in the order its shipped `Data\DLCList.txt`
+/// lists them [observed: `fnv_install::FO3_ADDON_MASTERS`; hypothesis: that the original loads
+/// them in that order].
 pub const FO3_DEFAULT_PLUGINS: [&str; 6] = [
     "Fallout3.esm",
     "Anchorage.esm",
