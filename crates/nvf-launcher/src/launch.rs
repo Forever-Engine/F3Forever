@@ -77,7 +77,7 @@ impl Start {
 /// The game program: `[Launcher] Exe` of the INI when it is a file outside the game folder
 /// (`game`), else the one beside the launcher (a release archive has both), else a build of
 /// this checkout (developers). A program inside the game folder is the original game's
-/// (`FalloutNV.exe`, `FalloutNVLauncher.exe`, `Fallout3.exe`, `FalloutLauncher.exe`), never
+/// (`FalloutNV.exe`, `FalloutNVLauncher.exe`, `Fallout3.exe`, `Fallout3Launcher.exe`), never
 /// NVForever's: NVForever is unpacked outside it (README-release.md), and the Steam copy's
 /// `FalloutNV.exe` started this way stops with Steam's "Application load error 5:0000065434"
 /// [observed 2026-12-04: v0.9.0, `Exe=` set to the Steam copy's `FalloutNV.exe`, Play pressed].
@@ -165,8 +165,10 @@ pub fn check_command_line(exe: &Path, args: &[String], mod_layers: &[PathBuf], w
 }
 
 /// The game's folder inside a Steam library: the Game of the Year edition's first, then
-/// the original release's [hypothesis: the folder names Steam gives the two editions; no
-/// Steam library holding Fallout 3 is recorded as looked at; layer0-install.md "Fallout 3"].
+/// the original release's. `Fallout 3 goty` is [observed: Fallout 3 GOTY, Steam, 2026-12-26,
+/// the `"installdir"` of `appmanifest_22370.acf`, and the folder of that name beside it].
+/// `Fallout 3` is [hypothesis: the base edition's folder name; no such install looked at;
+/// layer0-install.md "Fallout 3"].
 pub(crate) const STEAM_GAMES: [&str; 2] = ["Fallout 3 goty", "Fallout 3"];
 
 /// Where the game usually is, most likely first, to fill the Game folder box with when
@@ -383,13 +385,13 @@ mod tests {
         std::fs::create_dir_all(game_dir.join("Data")).unwrap();
         std::fs::write(game_dir.join("Data").join("Fallout3.esm"), "TES4").unwrap();
         std::fs::write(game_dir.join("Fallout3.exe"), "MZ").unwrap();
-        std::fs::write(game_dir.join("FalloutLauncher.exe"), "MZ").unwrap();
+        std::fs::write(game_dir.join("Fallout3Launcher.exe"), "MZ").unwrap();
         let elsewhere = root.join("F3Forever");
         std::fs::create_dir_all(&elsewhere).unwrap();
         std::fs::write(elsewhere.join(GAME_EXE), "MZ").unwrap();
         let game = fnv_install::GameInstall::open(&game_dir).unwrap();
         assert_eq!(game.kind, fnv_install::GameKind::Fallout3);
-        for name in ["Fallout3.exe", "FalloutLauncher.exe"] {
+        for name in ["Fallout3.exe", "Fallout3Launcher.exe"] {
             let original = game_dir.join(name);
             assert!(in_game_folder(&original, Some(&game)), "{name}");
             assert_ne!(find_game(Some(&original), Some(&game)), Some(original.clone()), "{name}");

@@ -112,10 +112,13 @@ impl GameKind {
     }
 
     /// Per-user folder name used by the original game under `My Games` and Local AppData.
-    /// `Fallout3` is [hypothesis: as the contributor states, no install or documentation
-    /// named; the write guard refuses writes by this name, so a wrong one would leave the
-    /// original's folder unguarded. Confirmed by: the folders an install of Fallout 3
-    /// makes; layer0-install.md "Fallout 3"].
+    /// The write guard refuses writes by this name, so a wrong one would leave the original's
+    /// folder unguarded. Under `My Games`, `Fallout3` is [observed: Fallout 3 GOTY, Steam,
+    /// 2026-12-26, the shipped `installscript.vdf`, whose `Copy Folders` step copies the game
+    /// folder's own `Fallout3\` into `%USER_MYDOCS%\My Games\Fallout3`]. Under Local AppData
+    /// it is [hypothesis: that installer names only `My Games`, and no `%LOCALAPPDATA%\Fallout3`
+    /// was seen; by analogy with New Vegas's `FalloutNV`. Confirmed by: starting the game once
+    /// and listing Local AppData]. layer0-install.md "Fallout 3".
     pub fn user_dir_name(&self) -> &'static str {
         match self {
             GameKind::FalloutNV => "FalloutNV",
@@ -142,10 +145,11 @@ impl GameKind {
 
 /// Files in a Fallout 3 `Data` folder NVForever cannot run without: the base master and
 /// the archives of Fallout 3 GOTY's `Fallout_default.ini` `[Archive] SArchiveList`
-/// [observed: Fallout 3 GOTY Fallout_default.ini, as the contributor states; edition and
-/// date not recorded]. There is no `Update.bsa` or `Textures2.bsa` [hypothesis: no
-/// listing of a Fallout 3 `Data` folder is recorded]. The add-on masters are optional
-/// ([`FO3_ADDON_MASTERS`]). layer0-install.md "Fallout 3".
+/// [observed: Fallout 3 GOTY, Steam, 2026-12-26, that file's `SArchiveList`, and all seven
+/// present in `Data`]. There is no `Update.bsa`, `Fallout - Textures2.bsa` or
+/// `Fallout - Voices1.bsa` [observed: the same install's `Data` listing, 27 entries, none of
+/// the three among them]. The add-on masters are optional ([`FO3_ADDON_MASTERS`]).
+/// layer0-install.md "Fallout 3".
 pub const FO3_REQUIRED_DATA_FILES: [&str; 7] = [
     "Fallout3.esm",
     "Fallout - Textures.bsa",
@@ -156,10 +160,10 @@ pub const FO3_REQUIRED_DATA_FILES: [&str; 7] = [
     "Fallout - Misc.bsa",
 ];
 
-/// Fallout 3 GOTY's official add-on masters in canonical `DLCList.txt` order
-/// [hypothesis: the five names, the order and the file `DLCList.txt` are as the
-/// contributor states; no file read or documentation is recorded. Confirmed by: that
-/// file in an install; layer0-install.md "Fallout 3"].
+/// Fallout 3 GOTY's official add-on masters in the order its shipped `Data\DLCList.txt`
+/// lists them [observed: Fallout 3 GOTY, Steam, 2026-12-26, that file: five lines, these
+/// names in this order]. That the game loads them in that order is [hypothesis: the file is
+/// a list, and no load order of the original was looked at]. layer0-install.md "Fallout 3".
 pub const FO3_ADDON_MASTERS: [&str; 5] = [
     "Anchorage.esm",
     "ThePitt.esm",

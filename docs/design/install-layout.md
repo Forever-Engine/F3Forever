@@ -30,8 +30,10 @@ The original games' user folders
 their plugin lists `%LOCALAPPDATA%\Fallout3\plugins.txt` and
 `%LOCALAPPDATA%\FalloutNV\plugins.txt` are protected from writes
 (`fnv_install::guard_write`; both whichever game is played, and both installs of a
-paired setup: [paired-installs.md](paired-installs.md)). The folder name `Fallout3` is a
-`[hypothesis]` by analogy with New Vegas's until read on an install. F3Forever keeps its own
+paired setup: [paired-installs.md](paired-installs.md)). `My Games\Fallout3` is the folder
+the game's own Steam install script names `[observed: Fallout 3 GOTY, Steam, 2026-12-26]`;
+`%LOCALAPPDATA%\Fallout3` is still a `[hypothesis]` by analogy with New Vegas's
+([layer0-install.md](../spec-notes/layer0-install.md) "Fallout 3: the install looked at"). F3Forever keeps its own
 settings, saves and load order, so playing either game never changes the other.
 
 Original saves are read on explicit import only, never written
