@@ -28,7 +28,7 @@ concurrency:
 jobs:
   alarm:
     if: >-
-      github.repository == 'LootJunkieAzza/F3Forever' &&
+      contains(fromJSON('["LootJunkieAzza/F3Forever", "Forever-Engine/F3Forever"]'), github.repository) &&
       (github.event_name == 'workflow_dispatch' ||
        (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion != 'cancelled'))
     runs-on: ubuntu-latest
