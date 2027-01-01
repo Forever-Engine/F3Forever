@@ -335,7 +335,8 @@ on fixture folders and a fixture zip/tar.gz (no real release is downloaded by an
   the archive and the list to this project is their address: both must be files of that very
   release of this repository, named as the asset is
   (`https://github.com/LootJunkieAzza/F3Forever/releases/download/<tag>/<asset name>`,
-  `update::fetchable`), or the update is refused.
+  `update::fetchable`), or the update is refused. The same address under
+  `Forever-Engine/F3Forever` is taken too: the repository moved there on 2026-12-30 (NVForever #9647).
 - **Staging.** `<cache>/updates/<tag>/` in F3Forever's cache folder (`EngineHome::cache`, the
   local data folder on Windows): `<archive>.part` while it downloads, the archive once checked
   (a second Update now with a checked archive there skips the download), `unpacked/`. The
